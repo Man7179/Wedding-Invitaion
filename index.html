@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6ead4">
+  <meta name="description" content="An elegant wedding invitation, with blessings of Lord Shiva and Goddess Parvati.">
+  <title>Wedding Invitation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <noscript><div class="no-script">Please enable JavaScript to open the invitation and view its wedding details.</div></noscript>
+  <div id="cover" class="cover">
+    <div class="cover-frame">
+      <video id="intro-video" preload="auto" muted playsinline aria-label="Animated illustration of two divine hands coming together"></video>
+      <div id="cover-content" class="cover-content">
+        <p class="sacred-icon" aria-hidden="true">ॐ</p>
+        <p class="eyebrow">A union blessed by the divine</p>
+        <p class="cover-names"><span data-bride></span><i>&amp;</i><span data-groom></span></p>
+        <button id="open-invite" class="button primary">Open invitation <span aria-hidden="true">→</span></button>
+      </div>
+      <button id="skip-intro" class="skip" hidden>Skip introduction</button>
+      <p id="intro-status" class="sr-only" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <main id="invitation" class="invitation" hidden>
+    <header id="home" class="hero">
+      <div class="hero-copy">
+        <span class="sacred-icon" aria-hidden="true">ॐ</span>
+        <p class="eyebrow">The wedding of</p>
+        <h1><span data-bride></span><i>&amp;</i><span data-groom></span></h1>
+        <div class="ornament" aria-hidden="true"><span>✧</span></div>
+      </div>
+      <a href="#invitation-details" class="scroll-indicator">Discover our celebration <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <section id="invitation-details" class="paper-card ceremony-art reveal">
+      <div class="section-copy">
+        <div class="sacred-icon small" aria-hidden="true">ॐ</div>
+        <p class="eyebrow">With divine blessings</p>
+        <h2>We invite you</h2>
+        <p id="blessing"></p>
+        <div class="ornament" aria-hidden="true"><span>✧</span></div>
+        <p id="family" class="family"></p>
+        <p id="invitation-message"></p>
+        <p class="signature"><span data-bride></span> <i>&amp;</i> <span data-groom></span></p>
+      </div>
+    </section>
+
+    <section class="paper-card date-card reveal" id="wedding-date">
+      <div class="ornament" aria-hidden="true"><span>✧</span></div>
+      <p class="eyebrow">Save the date</p>
+      <div class="date-display">
+        <span id="day-number"></span>
+        <span id="month-year"></span>
+        <span id="day-time"></span>
+      </div>
+      <div class="ornament" aria-hidden="true"><span>✦</span></div>
+      <h2 class="countdown-heading" id="countdown-title">Our wedding begins in</h2>
+      <div id="countdown" class="countdown" role="timer" aria-label="Time until wedding">
+        <div><strong id="days">--</strong><span>Days</span></div>
+        <div><strong id="hours">--</strong><span>Hours</span></div>
+        <div><strong id="minutes">--</strong><span>Minutes</span></div>
+        <div><strong id="seconds">--</strong><span>Seconds</span></div>
+      </div>
+      <div class="button-stack">
+        <button class="button primary" id="save-calendar">Add to calendar</button>
+        <a class="button outline" id="google-calendar" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+      </div>
+    </section>
+
+    <section class="paper-card event-card reveal" id="events">
+      <p class="eyebrow">Celebrating our union</p>
+      <h2>Wedding festivities</h2>
+      <div class="ornament" aria-hidden="true"><span>✧</span></div>
+      <div id="event-list" class="event-list"></div>
+      <div class="venue" id="venue">
+        <h3 id="venue-name"></h3>
+        <p id="venue-address"></p>
+        <a id="venue-map" class="button outline" target="_blank" rel="noopener noreferrer" hidden>Get directions ↗</a>
+      </div>
+    </section>
+
+    <section class="paper-card ceremony-art closing reveal">
+      <div class="section-copy">
+        <p class="eyebrow">With love and gratitude</p>
+        <h2>Thank you</h2>
+        <div class="ornament" aria-hidden="true"><span>✧</span></div>
+        <p id="closing-message"></p>
+        <p class="signature"><span data-bride></span> <i>&amp;</i> <span data-groom></span></p>
+        <div class="closing-actions">
+          <button id="replay" class="button outline">↻ Replay</button>
+          <button id="share" class="button outline">Share invitation</button>
+        </div>
+        <p id="share-status" role="status" class="status"></p>
+      </div>
+    </section>
+    <footer>With love, from our families.</footer>
+  </main>
+
+  <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Play background music" hidden><span aria-hidden="true">♫</span><span id="music-label">Off</span></button>
+  <audio id="music" loop preload="none"></audio>
+</body>
+</html>

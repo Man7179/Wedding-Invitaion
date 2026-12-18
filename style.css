@@ -1,0 +1,68 @@
+@font-face{font-family:Cormorant;src:url('assets/fonts/cormorant-regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Cormorant;src:url('assets/fonts/cormorant-bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:Cormorant;src:url('assets/fonts/cormorant-italic.ttf') format('truetype');font-style:italic;font-display:swap}
+@font-face{font-family:Playfair;src:url('assets/fonts/playfair-italic.ttf') format('truetype');font-style:italic;font-display:swap}
+/* Warm parchment, antique gold, ink and oxblood. */
+:root{--paper:#f8edda;--ink:#483225;--wine:#792f33;--gold:#a4773d;--soft:#dbc099;--max:560px;color-scheme:light;font-family:Cormorant,Georgia,serif;color:var(--ink);background:#eee0c7}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;overflow-x:hidden;background:radial-gradient(ellipse at 50% 0,#fdf4e4 0%,#e7d3b5 100%);min-height:100dvh}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid #b37326;outline-offset:3px}button{cursor:pointer}a{color:inherit}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.no-script{padding:1rem;text-align:center}
+.cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#e9d6b6;padding:0;overflow:auto}
+.cover-frame{position:relative;width:min(100%,var(--max));height:100dvh;min-height:420px;max-height:calc(var(--max)*1.67);overflow:hidden;background:var(--paper);box-shadow:0 20px 80px #6a43272c;isolation:isolate}
+.cover video{width:100%;height:100%;object-fit:cover;display:block}
+.cover-content{position:absolute;inset:0;display:flex;align-items:center;flex-direction:column;text-align:center;padding:clamp(18px,6vh,54px) 22px 0;background:linear-gradient(180deg,#f7ead188 0%,transparent 56%);transition:opacity .5s;pointer-events:none}
+.cover-content .button{pointer-events:auto;margin-top:clamp(22px,3vh,32px);box-shadow:0 4px 24px #55332124}
+.cover.running .cover-content{opacity:0;visibility:hidden;pointer-events:none}
+.cover.running .cover-content .button{pointer-events:none}
+.cover.leaving{animation:leave .6s ease forwards}
+@keyframes leave{to{opacity:0;visibility:hidden}}
+.cover-names,h1{margin:10px 0 0;font-family:Playfair,Georgia,serif;font-style:italic;font-weight:400;color:var(--wine);line-height:1.02}
+.cover-names{font-size:clamp(29px,8.6vw,54px);display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.cover-names i,h1 i,.signature i{font-family:Cormorant,Georgia,serif;font-size:.55em;color:var(--gold);font-style:italic;font-weight:400}
+.skip{position:absolute;bottom:max(20px,env(safe-area-inset-bottom));right:18px;background:#f6ead6ed;color:var(--wine);border:1px solid #b08d59;border-radius:30px;padding:9px 15px;font-size:17px;box-shadow:0 2px 10px #58341d19}
+.invitation{max-width:var(--max);margin:0 auto;overflow:hidden;box-shadow:0 0 80px #6a432725;background:#f9f0df}
+.hero{position:relative;isolation:isolate;aspect-ratio:2 / 3;min-height:570px;max-height:900px;background-image:url('assets/blessing-poster.webp');background-size:cover;background-position:center;display:flex;align-items:flex-start;justify-content:center;text-align:center;padding:clamp(22px,6vw,48px) 16px;scroll-margin-top:0}
+.hero-copy{width:100%;position:relative;z-index:1}
+.sacred-icon{font-family:Georgia,serif;color:var(--gold);font-size:clamp(33px,8vw,48px);line-height:1.05;margin:0 0 12px}
+.sacred-icon.small{font-size:34px;margin:0 0 12px}.eyebrow{font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:#785431;margin:5px 0 10px;line-height:1.5}
+h1{font-size:clamp(34px,9vw,62px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 13px}
+.hero .ornament{margin-top:21px}
+.scroll-indicator{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);text-decoration:none;color:#6a4627;font-size:15px;font-weight:700;white-space:nowrap;background:#f9eddbed;border:1px solid #b99b71;padding:8px 14px;border-radius:30px;box-shadow:0 2px 12px #3f271a20}
+.scroll-indicator span{margin-left:5px}
+.paper-card{position:relative;text-align:center;margin:18px 16px;padding:42px 24px;background-color:#f9edd7;border:1px solid #bd9764;outline:1px solid #dfc7a6;outline-offset:-6px;border-radius:3px;overflow:hidden;isolation:isolate}
+.ceremony-art{background-image:url('assets/ceremonial-still-life.webp');background-size:100% 100%;background-position:center;min-height:620px;padding:56px 26px 245px}
+.section-copy{position:relative;z-index:1;max-width:390px;margin:auto}
+h2{font-family:Playfair,Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(30px,8vw,45px);color:var(--wine);line-height:1.2;margin:6px 0 16px}
+p{line-height:1.5;font-size:20px;margin:12px 0}.family{font-weight:700;color:#6e452a}
+.ornament{display:flex;justify-content:center;align-items:center;gap:11px;margin:18px auto;max-width:160px;color:var(--gold)}
+.ornament::before,.ornament::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,#b78b51)}
+.ornament::after{transform:rotate(180deg)}.ornament span{font-size:18px}
+.signature{font:italic clamp(25px,7vw,38px)/1.15 Playfair,Georgia,serif;color:var(--wine);margin:20px 0}
+.date-card{background:radial-gradient(ellipse at top,#fff8e9,#f5e5ca);padding:34px 23px 38px}
+.date-display{display:grid;gap:3px;margin:20px 0}
+#day-number{font-size:106px;line-height:.95;color:var(--wine);font-weight:400}
+#month-year{text-transform:uppercase;letter-spacing:.2em;font-size:19px;font-weight:700}
+#day-time{font-size:20px}
+.countdown-heading{font-family:Cormorant,Georgia,serif;font-size:22px;color:var(--ink);margin:10px 0;font-style:normal}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 26px}
+.countdown div{padding:12px 2px;border:1px solid #d7bc91;border-radius:4px;background:#fff9ee88}
+.countdown strong{display:block;color:var(--wine);font-variant-numeric:tabular-nums;font-size:30px;line-height:1;font-weight:700}
+.countdown span{display:block;font-size:15px;margin-top:5px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:40px;padding:12px 22px;min-height:45px;text-decoration:none;border:1px solid #ab8153;font-size:18px;line-height:1.1;font-weight:700;transition:transform .18s,background .18s}
+.button:hover{transform:translateY(-1px)}.button.primary{background:var(--wine);color:#fff4e0;border-color:var(--wine)}.button.primary:hover{background:#61232a}.button.outline{color:#713537;background:#fff8ea55}
+.button-stack{display:grid;gap:10px;max-width:310px;margin:auto}
+.event-card{background:radial-gradient(ellipse at 50% 0,#fff8e9,#f4e3c7);padding:40px 22px}
+.event-list{display:grid;gap:24px;text-align:left;margin:26px 0}
+.event{display:grid;grid-template-columns:48px 1fr;align-items:start;gap:14px}
+.event-symbol{display:grid;place-items:center;width:48px;height:48px;border:1px solid #c7a677;border-radius:100%;background:#fbefd9;color:var(--gold);font-size:29px}
+.event h3,.venue h3{font:italic 25px/1.15 Playfair,Georgia,serif;color:var(--wine);margin:0 0 8px}
+.event p{font-size:18px;line-height:1.35;margin:5px 0}.event p.event-time{font-weight:700}
+.event .button{font-size:15px;padding:8px 16px;min-height:35px;margin-top:8px}
+.venue{border-top:1px solid #d5b88e;margin-top:28px;padding:26px 10px 0}.venue p{font-size:18px}
+.closing{min-height:560px;padding-bottom:245px}.closing-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:20px}
+.closing-actions .button{font-size:16px;padding:11px 16px}.status{font-size:16px;min-height:20px}
+footer{text-align:center;padding:6px 14px 34px;font-size:17px;font-style:italic;color:#856b4d}
+.music-toggle{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));right:max(15px,calc((100vw - var(--max))/2 + 15px));z-index:60;display:flex;gap:4px;align-items:center;justify-content:center;width:58px;height:58px;border:1px solid #c89351;border-radius:100%;color:#f6d393;background:#742d32;box-shadow:0 3px 14px #52301e5c;font-weight:700;font-size:15px}
+.music-toggle span:first-child{font-size:24px;line-height:1}.music-toggle[aria-pressed=true]{background:#976a33;color:#fff6df}
+.reveal.visible{animation:float-in .7s ease both}@keyframes float-in{from{opacity:.4;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:430px){.hero{min-height:0}.paper-card{margin:12px 10px;padding-left:18px;padding-right:18px}.ceremony-art{padding:50px 19px 210px;min-height:0}.closing{padding-bottom:185px}.cover-frame{max-height:none}.cover video{object-fit:cover}.cover-names{gap:6px}.countdown strong{font-size:26px}.countdown span{font-size:14px}}
+@media(max-width:340px){.eyebrow{font-size:11px}.button{font-size:16px}.countdown{gap:4px}.countdown span{font-size:12px}.cover-names{font-size:29px}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
